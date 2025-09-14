@@ -41,8 +41,8 @@ export default function Home() {
     setIsCalling(true);
     
     try {
-      // Call the Twilio API
-      const response = await fetch('/api/make-call', {
+      // Call the ElevenLabs API
+      const response = await fetch('/api/elevenlabs-call', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -54,10 +54,10 @@ export default function Home() {
 
       if (response.ok) {
         // Add initial AI message to conversation
-        addMessage('ai', 'Call initiated! The AI assistant will greet you shortly.');
+        addMessage('ai', 'Call initiated! Buddhi Voice AI assistant will connect with you shortly.');
         
         // Add a message about the call status
-        addMessage('system', `Call SID: ${data.callSid} | Status: ${data.status}`);
+        addMessage('system', `Call ID: ${data.callId} | Status: ${data.status} | Agent: ${data.agentName}`);
       } else {
         // Handle API errors
         addMessage('system', `Error: ${data.error}`);
@@ -91,8 +91,11 @@ export default function Home() {
             Buddhi Voice
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Experience intelligent voice conversations with our AI-powered assistant
+            Experience intelligent voice conversations with our AI-powered assistant powered by ElevenLabs
           </p>
+          <div className="mt-4 px-4 py-2 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-lg">
+            <span className="font-semibold">✅ ElevenLabs Integration Active</span> - Real AI conversations
+          </div>
         </header>
 
         {/* Main Content */}
